@@ -4,14 +4,17 @@
     "tsBuildInfoFile": "./node_modules/.tmp/tsconfig.node.tsbuildinfo",
 
     "target": "ES2023",
-    "lib": ["ES2023"],
+    "lib": ["ES2023", "DOM"],
     "module": "ESNext",
-    "types": ["node"],
+    "types": ["node", "vite/client", "react"],
     "skipLibCheck": true,
 
     "moduleResolution": "bundler",
     "verbatimModuleSyntax": true,
     "moduleDetection": "force",
+
+    // Allow JSX in files that might be processed during the composite build
+    "jsx": "react-jsx",
 
     "noEmit": false,
     "emitDeclarationOnly": false,
