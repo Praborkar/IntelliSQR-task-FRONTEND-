@@ -1,0 +1,365 @@
+/* =========================================================
+   GLOBAL RESET
+========================================================= */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body, #root {
+  height: 100%;
+  width: 100%;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system,
+    "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* =========================================================
+   GLOBAL COLORS (VARIABLES)
+========================================================= */
+:root {
+  --blue-dark: #0F3D91;
+  --blue-mid: #1572F6;
+  --blue-light: #4FC3F7;
+
+  --text-dark: #06203b;
+  --text-muted: #6b7280;
+
+  --card-border: rgba(12, 43, 97, 0.06);
+  --input-border: rgba(12, 43, 97, 0.08);
+}
+
+/* =========================================================
+   LOGIN + SIGNUP HERO LAYOUT
+========================================================= */
+.auth-hero-shell {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 1fr 480px;
+  gap: 32px;
+  align-items: center;
+  padding: 60px;
+  background: linear-gradient(135deg, var(--blue-dark), var(--blue-mid), var(--blue-light));
+  color: white;
+}
+
+/* HERO LEFT */
+.hero-left {
+  padding: 30px 40px;
+  max-width: 900px;
+}
+
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 14px;
+  background: rgba(255,255,255,0.08);
+  border: 1px solid rgba(255,255,255,0.12);
+  backdrop-filter: blur(6px);
+  border-radius: 12px;
+  margin-bottom: 20px;
+}
+
+.hero-badge .logo {
+  width: 38px;
+  height: 38px;
+  border-radius: 8px;
+  background: linear-gradient(90deg, var(--blue-mid), var(--blue-light));
+  color: white;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 6px 14px rgba(13,110,253,0.25);
+}
+
+.hero-title {
+  font-size: clamp(32px, 4vw, 50px);
+  line-height: 1.1;
+  font-weight: 800;
+  margin-bottom: 12px;
+}
+
+.hero-sub {
+  font-size: 1.1rem;
+  color: rgba(255,255,255,0.9);
+  margin-bottom: 20px;
+}
+
+.hero-cta .learn {
+  display: inline-flex;
+  padding: 10px 16px;
+  border: 1px solid rgba(255,255,255,0.18);
+  background: rgba(255,255,255,0.1);
+  color: white;
+  font-weight: 600;
+  border-radius: 10px;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+/* =========================================================
+   AUTH FORM CARD (RIGHT SIDE)
+========================================================= */
+.auth-card-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.auth-card {
+  width: 100%;
+  max-width: 440px;
+  background: #fff;
+  border-radius: 18px;
+  padding: 28px;
+  border: 1px solid var(--card-border);
+  box-shadow: 0 25px 45px rgba(0,0,0,0.15);
+}
+
+.auth-card h3 {
+  font-size: 1.5rem;
+  margin-bottom: 8px;
+  color: var(--text-dark);
+}
+
+.auth-card .muted {
+  color: var(--text-muted);
+  margin-bottom: 18px;
+  font-size: 0.95rem;
+}
+
+/* INPUTS */
+.auth-input {
+  width: 100%;
+  padding: 12px 15px;
+  border-radius: 10px;
+  border: 1px solid var(--input-border);
+  font-size: 1rem;
+  margin-bottom: 12px;
+  outline: none;
+  transition: 0.2s;
+}
+
+.auth-input:focus {
+  border-color: var(--blue-mid);
+  box-shadow: 0 0 0 3px rgba(21,114,246,0.25);
+}
+
+/* BUTTONS */
+.form-actions {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  margin-top: 10px;
+}
+
+.btn-primary {
+  background: linear-gradient(90deg, var(--blue-mid), var(--blue-light));
+  color: white;
+  padding: 10px 18px;
+  font-weight: 700;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: 0.2s;
+  box-shadow: 0 10px 25px rgba(21,114,246,0.25);
+}
+
+.btn-primary:hover {
+  filter: brightness(1.08);
+}
+
+.btn-ghost {
+  padding: 10px 14px;
+  border-radius: 10px;
+  border: 1px solid var(--card-border);
+  background: transparent;
+  text-decoration: none;
+  color: var(--text-dark);
+  font-weight: 600;
+}
+
+/* Bottom link text */
+.form-bottom {
+  font-size: 0.95rem;
+  margin-top: 10px;
+  color: var(--text-muted);
+}
+
+.form-bottom a {
+  color: var(--blue-mid);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+/* =========================================================
+   RESPONSIVE AUTH PAGES
+========================================================= */
+@media (max-width: 980px) {
+  .auth-hero-shell {
+    grid-template-columns: 1fr;
+    padding: 40px 20px;
+  }
+  .hero-left {
+    text-align: center;
+    padding: 10px;
+  }
+  .auth-card-wrap {
+    margin-top: 22px;
+  }
+}
+
+/* =========================================================
+   STICKY WALL GRID (TODOS PAGE)
+========================================================= */
+
+/* Improve spacing, layout, and card look */
+.sticky-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 28px;
+  margin-top: 24px;
+}
+
+/* Sticky Note Card */
+.sticky-note {
+  width: 260px;
+  min-height: 130px;
+  padding: 18px 20px;
+  border-radius: 16px;
+  border: 1px solid rgba(0,0,0,0.06);
+  box-shadow: 0 12px 28px rgba(0,0,0,0.08);
+  transition: 0.15s ease;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.sticky-note:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 20px 40px rgba(0,0,0,0.12);
+}
+
+.sticky-note div:first-child {
+  font-weight: 700;
+  font-size: 1rem;
+  margin-bottom: 8px;
+}
+
+.sticky-note .small {
+  color: #6b7280;
+  font-size: 0.85rem;
+}
+
+/* Toggle + Delete Buttons */
+.tiny-chip, .tiny-delete {
+  background: white;
+  border: 1px solid rgba(0,0,0,0.12);
+  border-radius: 8px;
+  font-size: 14px;
+  width: 28px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.tiny-chip.done {
+  background: #d8ffd8;
+  border-color: #9de59d;
+  font-weight: 900;
+}
+
+/* Add Note Card */
+.sticky-add {
+  width: 260px;
+  min-height: 130px;
+  padding: 20px;
+  border-radius: 16px;
+  background: #f4f5f7;
+  border: 1px dashed rgba(0,0,0,0.1);
+  box-shadow: 0 8px 22px rgba(0,0,0,0.05);
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  align-items: center;
+  justify-content: center;
+  transition: 0.2s ease;
+}
+
+.sticky-add:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 18px 36px rgba(0,0,0,0.12);
+}
+
+.sticky-add .plus {
+  font-size: 32px;
+  font-weight: 700;
+  color: #111;
+}
+
+/* =========================================================
+   TOP BAR BUTTONS
+========================================================= */
+.btn {
+  padding: 8px 16px;
+  border-radius: 10px;
+  border: none;
+  font-weight: 600;
+  cursor: pointer;
+  background: #1572F6;
+  color: white;
+  box-shadow: 0 8px 20px rgba(21,114,246,0.25);
+  transition: 0.2s;
+}
+
+.btn:hover {
+  filter: brightness(1.1);
+}
+
+.btn.secondary {
+  background: #e9eefc;
+  color: #364372;
+  border: 1px solid rgba(16,35,96,0.12);
+  box-shadow: none;
+}
+
+.btn.secondary:hover {
+  background: #dbe5ff;
+}
+
+/* =========================================================
+   MODAL (Add Note)
+========================================================= */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(3,7,18,0.45);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  z-index: 1200;
+  padding: 24px;
+}
+
+.modal-card {
+  width: 100%;
+  max-width: 640px;
+  background: white;
+  border-radius: 12px;
+  padding: 18px;
+  box-shadow: 0 30px 80px rgba(3,7,18,0.5);
+  border: 1px solid rgba(11,37,90,0.06);
+}
+
+/* Responsive Sticky Wall */
+@media (max-width: 880px) {
+  .sticky-grid {
+    gap: 16px;
+  }
+}
