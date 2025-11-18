@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from "react";
+import { useMemo, useState } from "react";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import {
   getTodosApi,
@@ -208,9 +208,9 @@ export default function TodosSticky() {
                 <button
                   className="btn-primary"
                   onClick={onSave}
-                  disabled={create.isLoading}
+                  disabled={create.isPending}
                 >
-                  {create.isLoading ? "Saving…" : "Save"}
+                  {create.isPending ? "Saving…" : "Save"}
                 </button>
 
                 <button className="btn-ghost" onClick={() => setShowAdd(false)}>

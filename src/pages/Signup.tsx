@@ -1,4 +1,4 @@
-import React from "react";
+
 import { useForm } from "react-hook-form";
 import { signupApi } from "../api/auth";
 import { useNavigate, Link } from "react-router-dom";
