@@ -15,7 +15,9 @@
     "resolveJsonModule": true,
     "isolatedModules": true,
     "forceConsistentCasingInFileNames": true,
-    "noEmit": true
+    "noEmit": true,
+
+    "types": ["vite/client"]   // ✅ REQUIRED for import.meta.env
   },
   "include": ["src"],
   "references": [
