@@ -1,73 +1,66 @@
-# React + TypeScript + Vite
+# IntelliSQR Todo Manager – Frontend
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A clean and fast React + TypeScript frontend for managing todos with authentication, form validation, and real-time updates.
 
-Currently, two official plugins are available:
+## 🌍 Live Demo
+**Frontend:** https://intellisqr.netlify.app  
+**Backend API:** https://intellisqr-task-backend.onrender.com
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## 🚀 Tech Stack
+- React + TypeScript  
+- Vite  
+- Zustand (global state)  
+- React Query (data fetching)  
+- React Hook Form  
+- Zod (schema validation)  
+- React Router  
+- Axios  
 
-## React Compiler
+## ✨ Features
+### Authentication
+- Signup  
+- Login  
+- Logout  
+- Session persistence (JWT based)
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+### Todo Management
+- Create todo  
+- Update todo  
+- Delete todo  
+- Mark completed / pending  
+- View completed, pending, deleted todos  
+- Auto refetch via React Query  
 
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+## 📂 Folder Structure
+```
+src/
+  api/
+  components/
+  hooks/
+  pages/
+  store/
+  schemas/
+  App.tsx
+  main.tsx
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
-
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+## ⚙️ Getting Started
 ```
+git clone <your-frontend-repo>
+cd frontend
+npm install
+npm run dev
+```
+
+### Create `.env`
+```
+VITE_API_URL=https://intellisqr-task-backend.onrender.com/api
+```
+
+## 📌 Assumptions
+- Users must be authenticated to manage todos.  
+- All API calls use JWT stored in local storage.  
+- Zod validates form data before submission.  
+
+## 📸 Demo Video
+https://drive.google.com/file/d/1iNjJmO8ACJ7nBp-672y2bVnB9ps7gXjX/view?usp=drive_link
